@@ -66,6 +66,9 @@ main ul { padding-left: 20px; }
 .project.featured { margin-bottom: 16px; }
 .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; }
 .project .links { margin: 8px 0 0; display: flex; gap: 16px; }
+.project-grid .project { display: flex; flex-direction: column; }
+.project-grid .project .links { margin-top: auto; }
+.project-grid .project > p:not(.links) { margin-block: 12px 8px; }
 
 footer { color: #64748b; font-size: 0.9rem; }
 

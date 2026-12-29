@@ -221,7 +221,7 @@ Values the spec pins, plus calls already made:
 - `a.btn-resume`: background `#38bdf8`, text `#0f172a`, block-level button look.
 - Links in `main`: `#0369a1` (the sky accent `#38bdf8` fails AA as text on white; sky-700 passes). Links in the sidebar: `#38bdf8` (passes on navy).
 - `ul.tags li`: background `#e0f2fe`, text `#0f172a`, small pill.
-- Cards (`article.project`, `article.job` optional): 1px border `#e2e8f0`. `div.project-grid`: two columns when the main column is wide enough, one column on phones.
+- Cards (`article.project`, `article.job` optional): 1px border `#e2e8f0`. `div.project-grid`: two columns when the main column is wide enough, one column on phones. In the grid, each card's Code/Live row sits at the card's bottom, so the rows line up across a pair.
 - `ul.contact a`: `overflow-wrap: anywhere` so the email wraps.
 - `a.skip-link`: visually hidden until focused, then visible at top-left.
 - Focus: `:focus-visible { outline: 3px solid … ; outline-offset: 2px }`, `#0f172a` in `main`, `#38bdf8` in the sidebar.
