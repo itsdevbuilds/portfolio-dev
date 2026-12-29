@@ -215,7 +215,7 @@ Expected: exit 1 with CSS `FAIL:` lines (the old file has `@keyframes` and no na
 
 Values the spec pins, plus calls already made:
 - Font stack: `system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`. Body text `#0f172a` on `#ffffff`, muted `#64748b`.
-- **≥ 900px:** `header.sidebar` is `position: sticky; top: 0; height: 100vh; overflow-y: auto; width: 300px`, background `#1e293b`, text `#e2e8f0`, secondary text `#94a3b8`. Main column sits to its right (flex or grid on `body`), content max-width `760px`.
+- **≥ 900px:** `header.sidebar` is `position: sticky; top: 0; height: 100vh; overflow-y: auto; width: 300px`, background `#1e293b`, text `#e2e8f0`, secondary text `#94a3b8`. Main column sits to its right (flex or grid on `body`), content max-width `760px`, centred in the space right of the sidebar.
 - **< 900px:** sidebar is a normal-flow block at the top (`position: static; height: auto; width: auto`), same colours; main stacks below.
 - Avatar: 72px circle, background `#475569`, text `#e2e8f0`.
 - `a.btn-resume`: background `#38bdf8`, text `#0f172a`, block-level button look.
