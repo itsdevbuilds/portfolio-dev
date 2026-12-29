@@ -12,7 +12,7 @@ export function MeTile() {
   return (
     <div className="face face--me">
       <div className="me-top">
-        <span className="me-avatar" aria-hidden="true">{profile.initials}</span>
+        <img className="me-avatar" src={profile.photo} alt="" width={56} height={56} />
         <p className="me-status"><span className="dot" aria-hidden="true" />{profile.status}</p>
       </div>
       <div className="me-id">

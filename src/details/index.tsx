@@ -23,7 +23,7 @@ export function MeDetail() {
   return (
     <div className="dx">
       <div className="dx-id">
-        <span className="dx-avatar" aria-hidden="true">{profile.initials}</span>
+        <img className="dx-avatar" src={profile.photo} alt="" width={88} height={88} />
         <div className="dx-id-text">
           <p className="dx-id-role">{profile.role}</p>
           <p className="dx-meta">{profile.location}</p>

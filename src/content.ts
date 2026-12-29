@@ -3,7 +3,7 @@
 
 export const profile = {
   name: 'Dev Kumar',
-  initials: 'DK',
+  photo: 'dev-kumar.png',
   role: 'Software Development Engineer II',
   location: 'Delhi, India',
   status: 'Open to opportunities',

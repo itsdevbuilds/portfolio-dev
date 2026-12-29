@@ -82,17 +82,12 @@
 /* Me (contact) */
 .detail-body .dx-id { display: flex; align-items: center; gap: 1.25rem; }
 .detail-body .dx-avatar {
-  display: grid;
-  place-items: center;
   flex: none;
   width: 88px;
   height: 88px;
   border-radius: 50%;
-  background: var(--navy);
-  color: var(--navy-ink);
-  font-family: var(--font-display);
-  font-size: 2.5rem;
-  line-height: 1;
+  object-fit: cover;
+  background: var(--tile-2);
 }
 .detail-body .dx-id-text { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
 .detail-body .dx-id-role { font-size: 1.2rem; font-weight: 500; line-height: 1.35; letter-spacing: -0.01em; }
@@ -294,7 +289,7 @@
   .detail-body .dx-contact .eyebrow { grid-column: 1; }
   .detail-body .dx-contact-value { grid-area: 2 / 1; }
   .detail-body .dx-contact .icon { grid-area: 1 / 2 / span 2; }
-  .detail-body .dx-avatar { width: 72px; height: 72px; font-size: 2.1rem; }
+  .detail-body .dx-avatar { width: 72px; height: 72px; }
 
   .detail-body .dx-facts { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 
