@@ -1,3 +1,5 @@
 .superpowers/
 .base-ast/
 .DS_Store
+node_modules/
+dist/
