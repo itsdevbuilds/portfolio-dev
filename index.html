@@ -40,6 +40,7 @@
         <h3>Software Development Engineer II</h3>
         <p class="meta">Wadhwani AI · Delhi, India · 01/2026&nbsp;–&nbsp;Present</p>
         <ul>
+          <li>Designed a pluggable third-party status reporting system over RabbitMQ, with one sender per consumer and per-reporter delivery tracking. Added bounded consumer retries and rate-limited sends to partner APIs, and built senders for multiple partners.</li>
           <li>Architected and shipped a production-grade FastAPI backend from the ground up, implementing JWT authentication, role-based access control, and configurable workflows, handling a load of 100K+ users.</li>
           <li>Engineered a storage abstraction layer that decouples application logic from vendor-specific APIs, enabling ownership-scoped presigned URLs for direct-to-storage uploads in GCS, S3, and MinIO through a unified pluggable interface.</li>
           <li>Architected an asynchronous processing pipeline using RabbitMQ with consumer-specific routing and independently deployable workers, coordinating multi-stage processing through an explicit lifecycle state machine.</li>
@@ -51,7 +52,6 @@
         <p class="meta">Wadhwani AI · Delhi, India · 01/2023&nbsp;–&nbsp;12/2025</p>
         <ul>
           <li>Implemented time-window-based scheduling with multi-stage validation and a database-level exclusion constraint to prevent overlapping active windows, maintaining 100% backward compatibility during live rollouts.</li>
-          <li>Made outbound third-party delivery fault-tolerant using bounded retries, asynchronous non-blocking writes, and a status-driven state machine, improving delivery reliability by 40%.</li>
           <li>Automated content ingestion by replacing manual database insertions with a Python API-driven pipeline using rate-limited and throttled requests, reducing manual effort while preventing server overload.</li>
           <li>Strengthened API and database-level validation through schema constraints and cross-field validation, reducing data-integrity issues by 30% across new workflows.</li>
           <li>Implemented metric-based reclassification system for 1.8M+ records.</li>
