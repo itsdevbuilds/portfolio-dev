@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dev Kumar · Software Engineer</title>
+  <meta name="description" content="Dev Kumar — Software Development Engineer II in Delhi, India. Backend and full-stack engineer: FastAPI, RabbitMQ, React, Next.js.">
+  <meta property="og:title" content="Dev Kumar · Software Engineer">
+  <meta property="og:description" content="Dev Kumar — Software Development Engineer II in Delhi, India. Backend and full-stack engineer: FastAPI, RabbitMQ, React, Next.js.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="sidebar">
+    <div class="avatar" aria-hidden="true">DK</div>
+    <h1>Dev Kumar</h1>
+    <p class="role">Software Development Engineer&nbsp;II</p>
+    <p class="location">Delhi, India</p>
+    <p class="status">Open to opportunities</p>
+    <ul class="contact">
+      <li><a href="mailto:devkumar6575@gmail.com">devkumar6575@gmail.com</a></li>
+      <li><a href="https://github.com/itsdevbuilds" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/dev-kumar-70a41a19b" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+    <a class="btn-resume" href="Dev_Kumar_Resume.pdf" download>Download resume</a>
+  </header>
+
+  <main id="main">
+    <section id="about">
+      <h2>About</h2>
+      <p>Software engineer with four years of building production backends at Wadhwani AI — a FastAPI platform serving 100K+ users, asynchronous processing pipelines on RabbitMQ, and a storage layer spanning GCS, S3 and MinIO. Comfortable across the stack with React and Next.js. Outside work I build full-stack apps and browser games — ChessBlunderAI, LifeGrid, Salvo and more.</p>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <article class="job">
+        <h3>Software Development Engineer II</h3>
+        <p class="meta">Wadhwani AI · Delhi, India · 01/2026&nbsp;–&nbsp;Present</p>
+        <ul>
+          <li>Architected and shipped a production-grade FastAPI backend from the ground up, implementing JWT authentication, role-based access control, and configurable workflows, handling a load of 100K+ users.</li>
+          <li>Engineered a storage abstraction layer that decouples application logic from vendor-specific APIs, enabling ownership-scoped presigned URLs for direct-to-storage uploads in GCS, S3, and MinIO through a unified pluggable interface.</li>
+          <li>Architected an asynchronous processing pipeline using RabbitMQ with consumer-specific routing and independently deployable workers, coordinating multi-stage processing through an explicit lifecycle state machine.</li>
+          <li>Architected and implemented a period-over-period comparison engine across backend and frontend, consolidating duplicated classification logic into a shared builder that reduced code duplication and eliminated inconsistencies in live-data results.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <h3>Software Development Engineer I</h3>
+        <p class="meta">Wadhwani AI · Delhi, India · 01/2023&nbsp;–&nbsp;12/2025</p>
+        <ul>
+          <li>Implemented time-window-based scheduling with multi-stage validation and a database-level exclusion constraint to prevent overlapping active windows, maintaining 100% backward compatibility during live rollouts.</li>
+          <li>Made outbound third-party delivery fault-tolerant using bounded retries, asynchronous non-blocking writes, and a status-driven state machine, improving delivery reliability by 40%.</li>
+          <li>Automated content ingestion by replacing manual database insertions with a Python API-driven pipeline using rate-limited and throttled requests, reducing manual effort while preventing server overload.</li>
+          <li>Strengthened API and database-level validation through schema constraints and cross-field validation, reducing data-integrity issues by 30% across new workflows.</li>
+          <li>Implemented metric-based reclassification system for 1.8M+ records.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <h3>Software Engineering Intern</h3>
+        <p class="meta">Saviynt Technology · 02/2022&nbsp;–&nbsp;05/2022</p>
+        <ul>
+          <li>Resolved customer-reported issues via Jira using Groovy scripting and JUnit testing; worked with Freshdesk, MySQL, Tomcat, and AWS.</li>
+          <li>Earned IGA100 and IGA200 certifications in Identity Governance and Administration.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skill-group">
+        <h3>Languages</h3>
+        <ul class="tags"><li>JavaScript</li><li>TypeScript</li><li>Python</li><li>C++</li><li>SQL</li></ul>
+      </div>
+      <div class="skill-group">
+        <h3>Frameworks</h3>
+        <ul class="tags"><li>React</li><li>FastAPI</li><li>Next.js</li><li>Django</li><li>PostgreSQL</li><li>Material UI</li><li>TailwindCSS</li></ul>
+      </div>
+      <div class="skill-group">
+        <h3>Tools</h3>
+        <ul class="tags"><li>Git</li><li>GCP</li><li>AWS</li><li>Docker</li><li>Kubernetes</li><li>MongoDB</li></ul>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <article class="project featured">
+        <h3>ChessBlunderAI</h3>
+        <ul>
+          <li>Engineered a chess analysis service (FastAPI + python-chess) grading each move by centipawn loss, running three Stockfish evaluations per ply to isolate player-attributable loss and classify it across six accuracy tiers.</li>
+          <li>Built a rules-based explanation engine that diagnoses why a move failed — missed forced mate, allowed mate, hung piece (via attacker/defender counting and exchange simulation), king exposure — in prioritized order, with no LLM in the path.</li>
+          <li>Added a Groq LLaMA-3.3-70B coaching endpoint over the analysis payload; containerized the backend with Stockfish and served a React + Vite move-replay UI with board annotations.</li>
+        </ul>
+        <ul class="tags"><li>FastAPI</li><li>python-chess</li><li>Stockfish</li><li>React</li><li>Vite</li><li>Docker</li></ul>
+        <p class="links"><a href="https://github.com/itsdevbuilds/ChessBlunderAI" target="_blank" rel="noopener">Code</a> <a href="https://chess-blunder-ai.vercel.app/" target="_blank" rel="noopener">Live</a></p>
+      </article>
+      <div class="project-grid">
+        <article class="project">
+          <h3>LifeGrid</h3>
+          <p>Personal life-logging web app for tracking how each hour is spent, with daily reflections and insights.</p>
+          <ul class="tags"><li>Next.js</li><li>FastAPI</li><li>PostgreSQL</li><li>TypeScript</li></ul>
+          <p class="links"><a href="https://github.com/itsdevbuilds/LifeGrid" target="_blank" rel="noopener">Code</a> <a href="https://life-grid-eight.vercel.app" target="_blank" rel="noopener">Live</a></p>
+        </article>
+        <article class="project">
+          <h3>Salvo</h3>
+          <p>Fast, modern browser Battleship: play a smart AI, drag-and-drop fleet placement, mobile-friendly, installable as a PWA, no sign-up.</p>
+          <ul class="tags"><li>React</li><li>TypeScript</li><li>PWA</li><li>Game AI</li></ul>
+          <p class="links"><a href="https://github.com/itsdevbuilds/Salvo" target="_blank" rel="noopener">Code</a> <a href="https://salvo-beige.vercel.app/" target="_blank" rel="noopener">Live</a></p>
+        </article>
+        <article class="project">
+          <h3>wordtyping</h3>
+          <p>Space-themed typing game: defend against descending word enemies by typing them correctly, with progressive difficulty and real-time WPM tracking.</p>
+          <ul class="tags"><li>React</li><li>TypeScript</li><li>TailwindCSS</li></ul>
+          <p class="links"><a href="https://github.com/itsdevbuilds/wordtyping" target="_blank" rel="noopener">Code</a> <a href="https://wordtyping.vercel.app/" target="_blank" rel="noopener">Live</a></p>
+        </article>
+        <article class="project">
+          <h3>Reactris</h3>
+          <p>Classic Tetris rebuilt with React and TypeScript.</p>
+          <ul class="tags"><li>React</li><li>TypeScript</li></ul>
+          <p class="links"><a href="https://github.com/itsdevbuilds/Reactris" target="_blank" rel="noopener">Code</a> <a href="https://reactris-khaki.vercel.app" target="_blank" rel="noopener">Live</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <article class="job">
+        <h3>B.Tech, Computer Science and Engineering</h3>
+        <p class="meta">Jaypee University of Information Technology · Himachal Pradesh, India · 2018&nbsp;–&nbsp;2022</p>
+        <p>GPA 8.43</p>
+      </article>
+    </section>
+
+    <section id="certifications">
+      <h2>Certifications &amp; Awards</h2>
+      <ul>
+        <li>GATE 2022: All India Rank 9198 in Computer Science</li>
+        <li>IGA100 and IGA200: Identity Governance and Administration (Saviynt)</li>
+      </ul>
+    </section>
+
+    <footer>© 2026 Dev Kumar</footer>
+  </main>
+</body>
+</html>
