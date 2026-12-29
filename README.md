@@ -28,4 +28,4 @@ npm run build    # typecheck, then build to dist/
 
 ## Deploy
 
-Not set up yet. The site needs a build step, so GitHub Pages must serve the output of `npm run build` (`dist/`), not `main` as it is. The build uses relative paths, so the site works under `/portfolio-dev/`.
+Every push to `main` runs `.github/workflows/main.yml`. It runs `npm ci` and `npm run build`, then publishes `dist/` to GitHub Pages (Settings → Pages → Source is set to GitHub Actions). To redeploy without a push, run the workflow from the Actions tab. The build uses relative paths, so the site works under `/portfolio-dev/`.
