@@ -2,9 +2,9 @@ import type { ReactNode } from 'react'
 
 // Shared primitives for tile faces and detail views. Styled in styles/base.css.
 
-export function Tags({ items, small }: { items: string[]; small?: boolean }) {
+export function Tags({ items }: { items: string[] }) {
   return (
-    <ul className={small ? 'tags tags--small' : 'tags'}>
+    <ul className="tags">
       {items.map((t) => (
         <li key={t}>{t}</li>
       ))}
@@ -22,7 +22,7 @@ export function ExtLink({ href, className, children }: { href: string; className
   )
 }
 
-/** Small uppercase mono label, e.g. "Experience", "Featured project". */
+/** Small muted label, e.g. "Experience", "Featured project". */
 export function Eyebrow({ children }: { children: ReactNode }) {
   return <p className="eyebrow">{children}</p>
 }
