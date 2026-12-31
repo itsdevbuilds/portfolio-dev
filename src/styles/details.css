@@ -286,8 +286,10 @@
    bottom-right corner behind the text, as on the tile. No plate. */
 .detail-body { position: relative; isolation: isolate; }
 .detail-body .motif { z-index: -1; }
-/* zoom (not transform) re-lays out cells and text, so they stay crisp. */
-.detail-body .motif:not(.motif--board) { zoom: 1.5; }
+/* zoom (not transform) re-lays out cells and text, so they stay crisp.
+   It scales the offsets too: 12px lands 24-30px from the edge. */
+.detail-body .motif:not(.motif--board) { zoom: 2.5; right: 12px; bottom: 12px; }
+.detail-body .motif--board { width: 300px; }
 /* Fade only the top, so the bottom word rests whole. */
 .detail-body .motif--words {
   -webkit-mask-image: linear-gradient(transparent, #000 30%);
@@ -300,7 +302,8 @@
 @keyframes word-land { from { transform: translateY(-48px); } }
 
 @media (max-width: 600px) {
-  .detail-body .motif--board { width: 190px; }
+  .detail-body .motif:not(.motif--board) { zoom: 2; }
+  .detail-body .motif--board { width: 260px; }
   /* Keep the stack clear of the corner motif, as the featured tile does. */
   .detail-body .dx:has(> .motif) .tags { max-width: 55%; }
   .detail-body .dx { gap: 1.75rem; }
