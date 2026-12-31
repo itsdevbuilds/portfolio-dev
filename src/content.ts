@@ -14,12 +14,12 @@ export const profile = {
 }
 
 export const about =
-  "I've spent four years building production backends at Wadhwani AI. There I built a FastAPI platform that serves 100K+ users and asynchronous processing pipelines on RabbitMQ. Designing data-intensive systems is the work I like best. I write frontends in React and Next.js too. Outside work, most of what I read is about system design. I also build full-stack apps and browser games, including ChessBlunderAI, LifeGrid and Salvo."
+  "I've spent four years building production software at Wadhwani AI. There I built a FastAPI platform that serves 100K+ users and asynchronous processing pipelines on RabbitMQ. Designing data-intensive systems is the work I like best. I write frontends in React and Next.js too. Outside work, most of what I read is about system design. I also build full-stack apps and browser games, including ChessBlunderAI, LifeGrid and Salvo."
 
 // The About tile's share of the text above (its first and third sentences; the
 // second's 100K+ is already on the Impact tile). The dialog shows it all.
 export const aboutLede =
-  "I've spent four years building production backends at Wadhwani AI. Designing data-intensive systems is the work I like best."
+  "I've spent four years building production software at Wadhwani AI. Designing data-intensive systems is the work I like best."
 
 export type Job = {
   title: string
@@ -72,7 +72,7 @@ export const jobs: Job[] = [
 
 // Headline numbers, each pointing back at the sentence it comes from.
 export const stats = [
-  { value: '4 yrs', label: 'building production backends', source: about },
+  { value: '4 yrs', label: 'building production software', source: about },
   { value: '100K+', label: 'users on a FastAPI backend', source: jobs[0].bullets[1] },
   { value: '1.8M+', label: 'records reclassified', source: jobs[1].bullets[3] },
   { value: '30%', label: 'fewer data-integrity issues', source: jobs[1].bullets[2] },
