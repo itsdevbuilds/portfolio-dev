@@ -16,6 +16,11 @@ export const profile = {
 export const about =
   "I've spent four years building production backends at Wadhwani AI. There I built a FastAPI platform that serves 100K+ users and asynchronous processing pipelines on RabbitMQ. Designing data-intensive systems is the work I like best. I write frontends in React and Next.js too. Outside work, most of what I read is about system design. I also build full-stack apps and browser games, including ChessBlunderAI, LifeGrid and Salvo."
 
+// The About tile's share of the text above (its first and third sentences; the
+// second's 100K+ is already on the Impact tile). The dialog shows it all.
+export const aboutLede =
+  "I've spent four years building production backends at Wadhwani AI. Designing data-intensive systems is the work I like best."
+
 export type Job = {
   title: string
   org: string
@@ -83,6 +88,7 @@ export type Project = {
   id: string
   name: string
   summary: string
+  blurb?: string // shorter summary for the grid tile, which has room for about three lines
   bullets?: string[]
   tags: string[]
   code: string
@@ -107,6 +113,7 @@ export const projects: Project[] = [
     id: 'lifegrid',
     name: 'LifeGrid',
     summary: 'Personal life-logging web app for tracking how each hour is spent, with daily reflections and insights.',
+    blurb: 'Logs how each hour of the day is spent, with daily reflections.',
     tags: ['Next.js', 'FastAPI', 'PostgreSQL', 'TypeScript'],
     code: 'https://github.com/itsdevbuilds/LifeGrid',
     live: 'https://life-grid-eight.vercel.app',
@@ -115,6 +122,7 @@ export const projects: Project[] = [
     id: 'salvo',
     name: 'Salvo',
     summary: 'Fast, modern browser Battleship: play a smart AI, drag-and-drop fleet placement, mobile-friendly, installable as a PWA, no sign-up.',
+    blurb: 'Browser Battleship against a smart AI. Installable, no sign-up.',
     tags: ['React', 'TypeScript', 'PWA', 'Game AI'],
     code: 'https://github.com/itsdevbuilds/Salvo',
     live: 'https://salvo-beige.vercel.app/',
@@ -123,6 +131,7 @@ export const projects: Project[] = [
     id: 'wordtyping',
     name: 'wordtyping',
     summary: 'Space-themed typing game: defend against descending word enemies by typing them correctly, with progressive difficulty and real-time WPM tracking.',
+    blurb: 'Space typing game: type the falling words to defend. Live WPM.',
     tags: ['React', 'TypeScript', 'TailwindCSS'],
     code: 'https://github.com/itsdevbuilds/wordtyping',
     live: 'https://wordtyping.vercel.app/',

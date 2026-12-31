@@ -27,11 +27,10 @@
 }
 
 .detail-body .dx-display {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(1.65rem, 1.25rem + 1.6vw, 2.25rem);
-  line-height: 1.15;
-  letter-spacing: -0.005em;
+  font-weight: 500;
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
   max-width: 34ch;
   text-wrap: balance;
 }
@@ -150,10 +149,10 @@
   font-weight: 400;
 }
 .detail-body .dx-stat-value {
-  font-family: var(--font-display);
-  font-size: 3.5rem;
+  font-size: 2.75rem;
+  font-weight: 600;
   line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.04em;
   color: var(--accent);
 }
 .detail-body .dx-stat-label { font-size: 1.15rem; font-weight: 500; line-height: 1.35; }
@@ -190,8 +189,8 @@
 .detail-body .dx-job-when {
   grid-area: 1 / 1 / span 3;
   padding-top: 0.25rem;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
   line-height: 1.6;
   color: var(--muted);
 }
@@ -264,10 +263,10 @@
 .detail-body .dx-edu-school { font-size: 1.05rem; line-height: 1.5; }
 .detail-body .dx-figure { display: flex; flex-direction: column; align-items: flex-end; gap: 0.25rem; }
 .detail-body .dx-figure-value {
-  font-family: var(--font-display);
-  font-size: clamp(4rem, 3rem + 4vw, 6rem);
-  line-height: 0.85;
-  letter-spacing: -0.02em;
+  font-size: clamp(3.25rem, 2.5rem + 3vw, 4.75rem);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
   color: var(--accent);
 }
 
@@ -281,9 +280,32 @@
   border-top: 1px solid var(--line);
 }
 .detail-body .dx-entries li:first-child { padding-top: 0.25rem; border-top: 0; }
-.detail-body .dx-entry-title { font-family: var(--font-display); font-weight: 400; font-size: 2rem; line-height: 1.1; }
+.detail-body .dx-entry-title { font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.02em; }
+
+/* Projects: the tile's motif (tiles/motifs.tsx), tucked into the panel's
+   bottom-right corner behind the text, as on the tile. No plate. */
+.detail-body { position: relative; isolation: isolate; }
+.detail-body .motif { z-index: -1; }
+/* zoom (not transform) re-lays out cells and text, so they stay crisp.
+   It scales the offsets too: 12px lands 24-30px from the edge. */
+.detail-body .motif:not(.motif--board) { zoom: 2.5; right: 12px; bottom: 12px; }
+.detail-body .motif--board { width: 300px; }
+/* Fade only the top, so the bottom word rests whole. */
+.detail-body .motif--words {
+  -webkit-mask-image: linear-gradient(transparent, #000 30%);
+  mask-image: linear-gradient(transparent, #000 30%);
+}
+/* One fall that lands on the resting layout, done in ~2s (WCAG 2.2.2). */
+.detail-body .motif--words span { animation: word-land 1.4s var(--ease) backwards; }
+.detail-body .motif--words span:nth-child(2) { animation-delay: 0.25s; }
+.detail-body .motif--words span:nth-child(3) { animation-delay: 0.5s; }
+@keyframes word-land { from { transform: translateY(-48px); } }
 
 @media (max-width: 600px) {
+  .detail-body .motif:not(.motif--board) { zoom: 2; }
+  .detail-body .motif--board { width: 260px; }
+  /* Keep the stack clear of the corner motif, as the featured tile does. */
+  .detail-body .dx:has(> .motif) .tags { max-width: 55%; }
   .detail-body .dx { gap: 1.75rem; }
   .detail-body .dx-contact a { grid-template-columns: minmax(0, 1fr) auto; gap: 0.125rem 1rem; }
   .detail-body .dx-contact .eyebrow { grid-column: 1; }

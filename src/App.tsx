@@ -1,10 +1,13 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { flushSync } from 'react-dom'
 import { sections, type Section } from './sections'
-import { profile } from './content'
+import { profile, projects } from './content'
 import { Icon } from './components/ui'
 
 const byId = new Map(sections.map((s) => [s.id, s]))
+// The project tiles' run in `sections` (contiguous by design), wrapped in .bento-group.
+const firstProject = sections.findIndex((s) => projects.some((p) => p.id === s.id))
+const endProject = firstProject + projects.length
 const readHash = () => {
   let id = ''
   try { id = decodeURIComponent(location.hash.slice(1)) } catch { /* malformed hash: treat as none */ }
@@ -50,28 +53,35 @@ export default function App() {
     show(null)
   }
 
+  const tiles = sections.map((s, i) => (
+    <article
+      key={s.id}
+      className="tile"
+      data-id={s.id}
+      data-tone={s.tone}
+      style={{ gridArea: s.id, '--i': i, viewTransitionName: s.id === morphId && s.id !== openId ? 'detail' : undefined } as CSSProperties}
+    >
+      <a className="tile-link" href={`#${s.id}`}>
+        <span className="sr-only">Open {s.title}</span>
+      </a>
+      <s.Tile />
+      <span className="tile-arrow" aria-hidden="true"><Icon name="arrow" /></span>
+    </article>
+  ))
+
   return (
     <>
       <main className="page">
         <h1 className="sr-only">{profile.name} · {profile.role}</h1>
         <div className="bento">
-          {sections.map((s) => (
-            <article
-              key={s.id}
-              className="tile"
-              data-id={s.id}
-              data-tone={s.tone}
-              style={{ gridArea: s.id, viewTransitionName: s.id === morphId && s.id !== openId ? 'detail' : undefined }}
-            >
-              <a className="tile-link" href={`#${s.id}`}>
-                <span className="sr-only">Open {s.title}</span>
-              </a>
-              <s.Tile />
-              <span className="tile-arrow" aria-hidden="true"><Icon name="arrow" /></span>
-            </article>
-          ))}
+          {tiles.slice(0, firstProject)}
+          {/* One box on phones; elsewhere display: contents, so the tiles stay grid items. */}
+          <section className="bento-group" style={{ '--i': firstProject } as CSSProperties}>
+            <h2 className="eyebrow">Projects</h2>
+            {tiles.slice(firstProject, endProject)}
+          </section>
+          {tiles.slice(endProject)}
         </div>
-        <footer className="page-footer">© 2026 {profile.name}</footer>
       </main>
       <DetailDialog section={openId ? byId.get(openId)! : null} onClose={close} />
     </>

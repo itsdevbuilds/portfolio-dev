@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react'
 import { about, certifications, education, jobs, profile, projects, skills, stats, type Project } from '../content'
 import { ExtLink, Icon, Tags } from '../components/ui'
+import { motifs } from '../tiles/motifs'
 import '../styles/details.css'
 
 const Label = ({ children }: { children: ReactNode }) => <h3 className="eyebrow dx-label">{children}</h3>
@@ -195,8 +196,10 @@ export function CertificationsDetail() {
 }
 
 export function ProjectDetail({ project }: { project: Project }) {
+  const Motif = motifs[project.id]
   return (
     <div className="dx">
+      {Motif && <Motif />}
       <p className="dx-display">{project.summary}</p>
       <p className="dx-actions">
         <ExtLink href={project.live} className="dx-btn dx-btn--primary">Live site<Icon name="arrow" /></ExtLink>
